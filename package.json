@@ -1,0 +1,53 @@
+{
+  "name": "vscode-behat-goto",
+  "displayName": "Behat Go To Step Definition",
+  "description": "Navigate from Gherkin steps to PHP Behat context methods",
+  "version": "0.1.0",
+  "publisher": "xfifix",
+  "license": "MIT",
+  "homepage": "https://github.com/xfifix/vscode-behat-goto",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xfifix/vscode-behat-goto.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xfifix/vscode-behat-goto/issues"
+  },
+  "keywords": ["behat", "gherkin", "php", "symfony", "bdd", "feature", "step definition"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:feature"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Behat Goto",
+      "properties": {
+        "behatGoto.contextPaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["features/bootstrap", "tests/Behat", "src"],
+          "description": "Dossiers (relatifs à la racine du workspace) où chercher les *Context.php"
+        },
+        "behatGoto.contextFilePattern": {
+          "type": "string",
+          "default": "**/*Context.php",
+          "description": "Glob pattern pour trouver les fichiers de step definitions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
